@@ -1,0 +1,5 @@
+x Entero;
+y Entero;
+x = 1 / 0;
+y = 0 / 0;
+Mensaje.Texto(x, " ", y);

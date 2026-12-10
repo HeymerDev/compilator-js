@@ -1,0 +1,3 @@
+l Logico;
+l = Captura.Logico();
+Mensaje.Texto(l);
