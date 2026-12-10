@@ -1,0 +1,7 @@
+t Texto;
+e Entero;
+l Logico;
+e = 1 + "a";
+e = t + 1;
+e = l * 2;
+t = e + 1;

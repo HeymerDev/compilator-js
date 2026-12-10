@@ -1,0 +1,5 @@
+Error en línea 4: No se puede usar Texto en operaciones matemáticas
+Error en línea 5: Variable 't' incompatible en operación matemática
+Error en línea 6: Variable 'l' incompatible en operación matemática
+Error en línea 7: No se puede asignar operación matemática a 'Texto'
+--- codigo de salida: 1

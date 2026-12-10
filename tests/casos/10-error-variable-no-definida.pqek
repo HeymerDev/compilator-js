@@ -1,0 +1,4 @@
+x Entero;
+y = 5;
+x = z;
+Mensaje.Texto(w);

@@ -1,0 +1,3 @@
+x Entero;
+x = Captura.Entero(5);
+x = Captura.Numero();

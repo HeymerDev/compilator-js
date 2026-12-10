@@ -1,0 +1,9 @@
+e Entero;
+r Real;
+t Texto;
+l Logico;
+e = "texto";
+t = 5;
+l = 3.5;
+e = verdadero;
+r = e;

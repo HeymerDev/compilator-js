@@ -1,0 +1,3 @@
+t Texto;
+t = "hola;
+Mensaje.Texto("hola);

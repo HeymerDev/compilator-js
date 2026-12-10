@@ -1,0 +1,2 @@
+e Entero;
+e = Captura.Texto();
