@@ -1,0 +1,4 @@
+nombre Texto;
+nombre = "Costeñol";
+Mensaje.Texto("Hola mundo");
+Mensaje.Texto("Lenguaje: ", nombre);

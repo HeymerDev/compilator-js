@@ -1,0 +1,9 @@
+e Entero;
+r Real;
+t Texto;
+l Logico;
+e = Captura.Entero();
+r = Captura.Real();
+t = Captura.Texto();
+l = Captura.Logico();
+Mensaje.Texto(e, " | ", r, " | ", t, " | ", l);

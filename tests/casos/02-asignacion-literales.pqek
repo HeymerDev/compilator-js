@@ -1,0 +1,12 @@
+edad Entero;
+precio Real;
+nombre Texto;
+activo Logico;
+apagado Logico;
+edad = 18;
+precio = 10.5;
+nombre = "Heymer";
+activo = verdadero;
+apagado = falso;
+Mensaje.Texto("edad=", edad, " precio=", precio, " nombre=", nombre);
+Mensaje.Texto("activo=", activo, " apagado=", apagado);

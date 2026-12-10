@@ -1,0 +1,13 @@
+edad Entero;
+nombre Texto;
+
+Mensaje.Texto("¿Cuál es tu nombre?");
+nombre = Captura.Texto();
+
+Mensaje.Texto("¿Cuál es tu edad?");
+edad = Captura.Entero();
+
+edad = edad + 1;
+
+Mensaje.Texto("Hola ", nombre);
+Mensaje.Texto("El próximo año tendrás ", edad);

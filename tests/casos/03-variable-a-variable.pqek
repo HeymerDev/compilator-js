@@ -1,0 +1,9 @@
+a Entero;
+b Entero;
+t Texto;
+u Texto;
+a = 42;
+b = a;
+t = "copia";
+u = t;
+Mensaje.Texto(b, " ", u);
