@@ -1,5 +1,6 @@
 num1 Entero;
 num2 Entero;
+Elresultadoes Entero;
 sum Entero;
 num1=Captura.Entero();
 num2=Captura.Entero();

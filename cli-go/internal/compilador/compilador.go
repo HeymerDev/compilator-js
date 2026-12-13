@@ -22,7 +22,7 @@ func Compilar(codigo string) ([]ast.Sentencia, []string) {
 
 	for i, linea := range strings.Split(codigo, "\n") {
 		numero := i + 1
-		linea = strings.TrimFunc(linea, func(r rune) bool { return unicode.IsSpace(r) || r == '﻿' })
+		linea = strings.TrimFunc(linea, func(r rune) bool { return unicode.IsSpace(r) || r == '\uFEFF' })
 		if linea == "" {
 			continue
 		}

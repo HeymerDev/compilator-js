@@ -196,7 +196,7 @@ func convertirEntrada(texto string, tipo ast.TipoDato) Valor {
 }
 
 func quitarEspaciosIniciales(s string) string {
-	return strings.TrimLeftFunc(s, func(r rune) bool { return unicode.IsSpace(r) || r == '﻿' })
+	return strings.TrimLeftFunc(s, func(r rune) bool { return unicode.IsSpace(r) || r == '\uFEFF' })
 }
 
 // parseInt imita parseInt de JavaScript sin base: toma el prefijo numérico
