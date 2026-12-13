@@ -1,0 +1,4 @@
+edad Entero;
+edad = Captura.Entero();
+edad = edad + 1;
+Mensaje.Texto("El próximo año tendrás ", edad);

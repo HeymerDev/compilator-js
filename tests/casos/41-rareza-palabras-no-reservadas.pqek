@@ -1,0 +1,6 @@
+verdadero Entero;
+Mensaje Entero;
+x Logico;
+verdadero = 3;
+x = verdadero;
+Mensaje.Texto(x);

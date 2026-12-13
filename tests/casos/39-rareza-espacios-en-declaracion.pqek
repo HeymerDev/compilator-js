@@ -1,0 +1,5 @@
+x  Entero;
+y Entero ;
+z Entero;
+z = 1 ;
+Mensaje.Texto(z) ;

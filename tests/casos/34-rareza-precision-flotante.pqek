@@ -1,0 +1,5 @@
+x Real;
+x = 0.1 + 0.2;
+Mensaje.Texto(x);
+x = 10.0;
+Mensaje.Texto(x);

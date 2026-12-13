@@ -1,0 +1,4 @@
+x Entero
+x = 5
+esto no es nada;
+Mensaje.Texto();

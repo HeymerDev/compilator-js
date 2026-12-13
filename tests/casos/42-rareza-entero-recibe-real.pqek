@@ -1,0 +1,5 @@
+r Real;
+e Entero;
+r = 1.5;
+e = r * 3;
+Mensaje.Texto(e);
