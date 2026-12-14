@@ -1,0 +1,9 @@
+a Entero;
+ab Entero;
+r Entero;
+a = 1;
+ab = 10;
+r = ab + a;
+Mensaje.Texto("orden ab+a: ", r);
+r = a + ab;
+Mensaje.Texto("orden a+ab: ", r);

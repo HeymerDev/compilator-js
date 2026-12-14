@@ -1,0 +1,7 @@
+x Entero;
+y Entero;
+z Entero;
+x = 2 ** 3;
+y = 7 % 3;
+z = 1 < 2;
+Mensaje.Texto(x, " ", y, " ", z);

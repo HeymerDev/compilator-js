@@ -1,0 +1,4 @@
+x Entero;
+x = 1;
+Mensaje.Texto("a", );
+Mensaje.Texto("a",, x);

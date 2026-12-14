@@ -41,3 +41,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+# Binarios del CLI en Go
+cli-go/costenol
+cli-go/costenol.exe
