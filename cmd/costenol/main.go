@@ -1,0 +1,80 @@
+// Command costenol compiles and runs a Costeñol program.
+//
+//	costenol archivo.pqek
+//	costenol --version
+//	costenol --help
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"io"
+	"os"
+
+	"github.com/HeymerDev/compilator-js/internal/compiler"
+	"github.com/HeymerDev/compilator-js/internal/interpreter"
+)
+
+// version is set at build time by the release workflow:
+//
+//	go build -ldflags "-X main.version=v1.2.3" ./cmd/costenol
+var version = "dev"
+
+// The messages below are printed to the user, so they are in Spanish.
+const (
+	usage = `Uso: costenol <archivo.pqek>
+
+Compila y ejecuta un programa de Costeñol.
+
+Opciones:
+  -h, --help       muestra esta ayuda
+  -v, --version    muestra la versión
+`
+	missingFile = "Debes enviar un archivo .pqek"
+)
+
+func main() {
+	os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
+}
+
+// run executes the command and returns its exit code: 0 on success, 1 when
+// the file cannot be read, the program has errors or the output fails.
+func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
+	if len(args) == 0 {
+		fmt.Fprintln(stdout, missingFile)
+		return 1
+	}
+
+	switch args[0] {
+	case "-h", "--help":
+		fmt.Fprint(stdout, usage)
+		return 0
+	case "-v", "--version":
+		fmt.Fprintf(stdout, "costenol %s\n", version)
+		return 0
+	}
+
+	src, err := os.ReadFile(args[0])
+	if err != nil {
+		fmt.Fprintf(stderr, "No se pudo leer el archivo '%s': %v\n", args[0], err)
+		return 1
+	}
+
+	prog, diags := compiler.Compile(string(src))
+	if len(diags) > 0 {
+		w := bufio.NewWriter(stdout)
+		for _, d := range diags {
+			fmt.Fprintln(w, d)
+		}
+		if err := w.Flush(); err != nil {
+			fmt.Fprintf(stderr, "Error al escribir la salida: %v\n", err)
+		}
+		return 1
+	}
+
+	if err := interpreter.New(stdin, stdout).Run(prog); err != nil {
+		fmt.Fprintf(stderr, "Error al escribir la salida: %v\n", err)
+		return 1
+	}
+	return 0
+}

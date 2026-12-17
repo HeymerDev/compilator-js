@@ -1,0 +1,99 @@
+package main
+
+import (
+	"bytes"
+	"flag"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+var update = flag.Bool("update", false, "rewrite the .expected files with the current output")
+
+const casesDir = "../../testdata/cases"
+
+// TestGolden runs every testdata/cases/NAME.pqek program with NAME.input as
+// standard input (if present) and compares standard output and exit code
+// with NAME.expected. Run `go test ./cmd/costenol -update` to regenerate the
+// expected files after an intended change.
+func TestGolden(t *testing.T) {
+	programs, err := filepath.Glob(filepath.Join(casesDir, "*.pqek"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(programs) == 0 {
+		t.Fatalf("no cases found in %s", casesDir)
+	}
+
+	for _, program := range programs {
+		base := strings.TrimSuffix(program, ".pqek")
+		t.Run(filepath.Base(base), func(t *testing.T) {
+			input, err := os.ReadFile(base + ".input")
+			if err != nil && !os.IsNotExist(err) {
+				t.Fatal(err)
+			}
+
+			var stdout, stderr bytes.Buffer
+			code := run([]string{program}, bytes.NewReader(input), &stdout, &stderr)
+			got := fmt.Sprintf("%s--- exit code: %d\n", stdout.String(), code)
+
+			if *update {
+				if err := os.WriteFile(base+".expected", []byte(got), 0o644); err != nil {
+					t.Fatal(err)
+				}
+				return
+			}
+
+			want, err := os.ReadFile(base + ".expected")
+			if err != nil {
+				t.Fatalf("missing expected output (run with -update to create it): %v", err)
+			}
+			if w := strings.ReplaceAll(string(want), "\r\n", "\n"); got != w {
+				t.Errorf("output differs\n--- want ---\n%s--- got ---\n%s", w, got)
+			}
+		})
+	}
+}
+
+func TestRunArguments(t *testing.T) {
+	tests := []struct {
+		name     string
+		args     []string
+		wantCode int
+		wantOut  string
+	}{
+		{"no arguments", nil, 1, "Debes enviar un archivo .pqek\n"},
+		{"long help flag", []string{"--help"}, 0, usage},
+		{"short help flag", []string{"-h"}, 0, usage},
+		{"long version flag", []string{"--version"}, 0, "costenol dev\n"},
+		{"short version flag", []string{"-v"}, 0, "costenol dev\n"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var stdout, stderr bytes.Buffer
+			code := run(tt.args, strings.NewReader(""), &stdout, &stderr)
+			if code != tt.wantCode || stdout.String() != tt.wantOut {
+				t.Errorf("run(%q) = %d, %q; want %d, %q", tt.args, code, stdout.String(), tt.wantCode, tt.wantOut)
+			}
+		})
+	}
+}
+
+func TestRunMissingFile(t *testing.T) {
+	var stdout, stderr bytes.Buffer
+	missing := filepath.Join(t.TempDir(), "no-existe.pqek")
+
+	code := run([]string{missing}, strings.NewReader(""), &stdout, &stderr)
+
+	if code != 1 {
+		t.Errorf("exit code = %d, want 1", code)
+	}
+	if stdout.Len() != 0 {
+		t.Errorf("stdout = %q, want nothing", stdout.String())
+	}
+	if !strings.HasPrefix(stderr.String(), "No se pudo leer el archivo '") {
+		t.Errorf("stderr = %q, want a read error", stderr.String())
+	}
+}
