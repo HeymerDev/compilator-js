@@ -57,6 +57,27 @@ func TestGolden(t *testing.T) {
 	}
 }
 
+// TestExamplesCompile keeps the programs in examples/ free of compile
+// errors. Their output depends on what the user types, so it is not checked.
+func TestExamplesCompile(t *testing.T) {
+	examples, err := filepath.Glob(filepath.Join("..", "..", "examples", "*.pqek"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(examples) == 0 {
+		t.Fatal("no examples found")
+	}
+	for _, example := range examples {
+		t.Run(filepath.Base(example), func(t *testing.T) {
+			var stdout, stderr bytes.Buffer
+			input := strings.NewReader(strings.Repeat("1\n", 10))
+			if code := run([]string{example}, input, &stdout, &stderr); code != 0 {
+				t.Errorf("exit code %d\nstdout:\n%s\nstderr:\n%s", code, stdout.String(), stderr.String())
+			}
+		})
+	}
+}
+
 func TestRunArguments(t *testing.T) {
 	tests := []struct {
 		name     string
