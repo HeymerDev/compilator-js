@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Costeñol: un lenguaje de programación con sabor costeño">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b3c5d"/>
+      <stop offset="0.6" stop-color="#1b6f8f"/>
+      <stop offset="1" stop-color="#2aa1a8"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="0.7" stop-color="#ffb347"/>
+      <stop offset="1" stop-color="#ff8c42" stop-opacity="0.9"/>
+    </radialGradient>
+    <clipPath id="frame">
+      <rect width="1200" height="320" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="320" fill="url(#sky)"/>
+
+    <!-- sun and its rays -->
+    <g transform="translate(1010 118)">
+      <g stroke="#ffd37a" stroke-width="4" stroke-linecap="round" opacity="0.55">
+        <line x1="0" y1="-92" x2="0" y2="-74"/>
+        <line x1="65" y1="-65" x2="52" y2="-52"/>
+        <line x1="92" y1="0" x2="74" y2="0"/>
+        <line x1="-65" y1="-65" x2="-52" y2="-52"/>
+        <line x1="-92" y1="0" x2="-74" y2="0"/>
+      </g>
+      <circle r="60" fill="url(#sun)"/>
+    </g>
+
+    <!-- palm tree -->
+    <g transform="translate(905 312)" fill="#0a2a3a" opacity="0.85">
+      <path d="M0 0 C 6 -60, 14 -120, 34 -170 L 42 -168 C 24 -118, 16 -60, 12 0 Z"/>
+      <path d="M38 -170 C 0 -190, -40 -180, -70 -150 C -36 -168, 0 -170, 38 -166 Z"/>
+      <path d="M38 -170 C 70 -198, 110 -196, 140 -170 C 104 -186, 70 -182, 40 -164 Z"/>
+      <path d="M38 -170 C 20 -210, -10 -228, -40 -230 C -8 -214, 14 -196, 34 -166 Z"/>
+      <path d="M38 -170 C 64 -214, 96 -232, 124 -228 C 92 -214, 66 -196, 42 -164 Z"/>
+      <path d="M38 -170 C 40 -140, 60 -110, 90 -96 C 66 -118, 54 -142, 44 -166 Z"/>
+    </g>
+
+    <!-- waves -->
+    <path d="M0 250 C 120 230, 240 270, 360 250 S 600 230, 720 250 S 960 270, 1080 250 S 1200 240, 1200 240 V320 H0 Z" fill="#2fb8b0" opacity="0.55"/>
+    <path d="M0 275 C 140 258, 260 292, 400 274 S 660 256, 800 274 S 1060 292, 1200 270 V320 H0 Z" fill="#7fd8c8" opacity="0.6"/>
+    <path d="M0 298 C 160 286, 300 310, 460 298 S 760 284, 920 298 S 1120 310, 1200 296 V320 H0 Z" fill="#f4e3b5"/>
+
+    <!-- title -->
+    <text x="80" y="150" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="88" font-weight="800" fill="#ffffff" letter-spacing="-1">Costeñol</text>
+    <text x="84" y="198" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#d9f2f2">Un lenguaje de programación con sabor costeño</text>
+
+    <!-- chips -->
+    <g font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace" font-size="15" fill="#ffffff">
+      <rect x="84" y="220" width="64" height="28" rx="14" fill="#ffffff" fill-opacity="0.16"/>
+      <text x="116" y="239" text-anchor="middle">.pqek</text>
+      <rect x="158" y="220" width="96" height="28" rx="14" fill="#ffffff" fill-opacity="0.16"/>
+      <text x="206" y="239" text-anchor="middle">hecho en Go</text>
+      <rect x="264" y="220" width="56" height="28" rx="14" fill="#ffffff" fill-opacity="0.16"/>
+      <text x="292" y="239" text-anchor="middle">MIT</text>
+    </g>
+  </g>
+</svg>
