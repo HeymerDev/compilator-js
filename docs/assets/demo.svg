@@ -4,8 +4,7 @@
   <path d="M12.5 0.5 H1067.5 A12 12 0 0 1 1079.5 12.5 V40 H0.5 V12.5 A12 12 0 0 1 12.5 0.5 Z" fill="#11111b"/>
   <circle cx="24" cy="20" r="6" fill="#f38ba8"/><circle cx="44" cy="20" r="6" fill="#f9e2af"/><circle cx="64" cy="20" r="6" fill="#a6e3a1"/>
   <text x="540" y="25" text-anchor="middle" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#6c7086">Costeñol</text>
-  <rect x="0.5" y="40" width="600" height="371.5" fill="#181825"/>
-  <path d="M0.5 40 V399.5 A12 12 0 0 0 12.5 411.5 H600" fill="#181825"/>
+  <path d="M0.5 40 V399.5 A12 12 0 0 0 12.5 411.5 H600 V40 Z" fill="#181825"/>
   <line x1="600" y1="40" x2="600" y2="412" stroke="#313244"/>
   <text x="20" y="60" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#6c7086" letter-spacing="1">SALUDO.PQEK</text>
   <text x="624" y="60" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#6c7086" letter-spacing="1">TERMINAL</text>
@@ -13,16 +12,16 @@
   <text x="32" y="84" text-anchor="end" fill="#6c7086">1</text><text x="48" y="84"><tspan fill="#d0b4ff">edad</tspan> <tspan fill="#a277ff">Entero</tspan><tspan fill="#9399b2">;</tspan></text>
   <text x="32" y="108" text-anchor="end" fill="#6c7086">2</text><text x="48" y="108"><tspan fill="#d0b4ff">nombre</tspan> <tspan fill="#a277ff">Texto</tspan><tspan fill="#9399b2">;</tspan></text>
   <text x="32" y="132" text-anchor="end" fill="#6c7086">3</text><text x="48" y="132"></text>
-  <text x="32" y="156" text-anchor="end" fill="#6c7086">4</text><text x="48" y="156"><tspan fill="#89b4fa">Mensaje</tspan><tspan fill="#9399b2">.</tspan><tspan fill="#89b4fa">Texto</tspan><tspan fill="#9399b2">(</tspan><tspan fill="#a6e3a1">"¿Cuál es tu nombre?"</tspan><tspan fill="#9399b2">)</tspan><tspan fill="#9399b2">;</tspan></text>
+  <text x="32" y="156" text-anchor="end" fill="#6c7086">4</text><text x="48" y="156"><tspan fill="#89b4fa">Mensaje</tspan><tspan fill="#9399b2">.</tspan><tspan fill="#89b4fa">Texto</tspan><tspan fill="#9399b2">(</tspan><tspan fill="#a6e3a1">&#34;¿Cuál es tu nombre?&#34;</tspan><tspan fill="#9399b2">)</tspan><tspan fill="#9399b2">;</tspan></text>
   <text x="32" y="180" text-anchor="end" fill="#6c7086">5</text><text x="48" y="180"><tspan fill="#d0b4ff">nombre</tspan> <tspan fill="#9399b2">=</tspan> <tspan fill="#89b4fa">Captura</tspan><tspan fill="#9399b2">.</tspan><tspan fill="#89b4fa">Texto</tspan><tspan fill="#9399b2">(</tspan><tspan fill="#9399b2">)</tspan><tspan fill="#9399b2">;</tspan></text>
   <text x="32" y="204" text-anchor="end" fill="#6c7086">6</text><text x="48" y="204"></text>
-  <text x="32" y="228" text-anchor="end" fill="#6c7086">7</text><text x="48" y="228"><tspan fill="#89b4fa">Mensaje</tspan><tspan fill="#9399b2">.</tspan><tspan fill="#89b4fa">Texto</tspan><tspan fill="#9399b2">(</tspan><tspan fill="#a6e3a1">"¿Cuál es tu edad?"</tspan><tspan fill="#9399b2">)</tspan><tspan fill="#9399b2">;</tspan></text>
+  <text x="32" y="228" text-anchor="end" fill="#6c7086">7</text><text x="48" y="228"><tspan fill="#89b4fa">Mensaje</tspan><tspan fill="#9399b2">.</tspan><tspan fill="#89b4fa">Texto</tspan><tspan fill="#9399b2">(</tspan><tspan fill="#a6e3a1">&#34;¿Cuál es tu edad?&#34;</tspan><tspan fill="#9399b2">)</tspan><tspan fill="#9399b2">;</tspan></text>
   <text x="32" y="252" text-anchor="end" fill="#6c7086">8</text><text x="48" y="252"><tspan fill="#d0b4ff">edad</tspan> <tspan fill="#9399b2">=</tspan> <tspan fill="#89b4fa">Captura</tspan><tspan fill="#9399b2">.</tspan><tspan fill="#89b4fa">Entero</tspan><tspan fill="#9399b2">(</tspan><tspan fill="#9399b2">)</tspan><tspan fill="#9399b2">;</tspan></text>
   <text x="32" y="276" text-anchor="end" fill="#6c7086">9</text><text x="48" y="276"></text>
   <text x="32" y="300" text-anchor="end" fill="#6c7086">10</text><text x="48" y="300"><tspan fill="#d0b4ff">edad</tspan> <tspan fill="#9399b2">=</tspan> <tspan fill="#d0b4ff">edad</tspan> <tspan fill="#9399b2">+</tspan> <tspan fill="#f9e2af">1</tspan><tspan fill="#9399b2">;</tspan></text>
   <text x="32" y="324" text-anchor="end" fill="#6c7086">11</text><text x="48" y="324"></text>
-  <text x="32" y="348" text-anchor="end" fill="#6c7086">12</text><text x="48" y="348"><tspan fill="#89b4fa">Mensaje</tspan><tspan fill="#9399b2">.</tspan><tspan fill="#89b4fa">Texto</tspan><tspan fill="#9399b2">(</tspan><tspan fill="#a6e3a1">"Hola "</tspan><tspan fill="#9399b2">,</tspan> <tspan fill="#d0b4ff">nombre</tspan><tspan fill="#9399b2">)</tspan><tspan fill="#9399b2">;</tspan></text>
-  <text x="32" y="372" text-anchor="end" fill="#6c7086">13</text><text x="48" y="372"><tspan fill="#89b4fa">Mensaje</tspan><tspan fill="#9399b2">.</tspan><tspan fill="#89b4fa">Texto</tspan><tspan fill="#9399b2">(</tspan><tspan fill="#a6e3a1">"El próximo año tendrás "</tspan><tspan fill="#9399b2">,</tspan> <tspan fill="#d0b4ff">edad</tspan><tspan fill="#9399b2">)</tspan><tspan fill="#9399b2">;</tspan></text>
+  <text x="32" y="348" text-anchor="end" fill="#6c7086">12</text><text x="48" y="348"><tspan fill="#89b4fa">Mensaje</tspan><tspan fill="#9399b2">.</tspan><tspan fill="#89b4fa">Texto</tspan><tspan fill="#9399b2">(</tspan><tspan fill="#a6e3a1">&#34;Hola &#34;</tspan><tspan fill="#9399b2">,</tspan> <tspan fill="#d0b4ff">nombre</tspan><tspan fill="#9399b2">)</tspan><tspan fill="#9399b2">;</tspan></text>
+  <text x="32" y="372" text-anchor="end" fill="#6c7086">13</text><text x="48" y="372"><tspan fill="#89b4fa">Mensaje</tspan><tspan fill="#9399b2">.</tspan><tspan fill="#89b4fa">Texto</tspan><tspan fill="#9399b2">(</tspan><tspan fill="#a6e3a1">&#34;El próximo año tendrás &#34;</tspan><tspan fill="#9399b2">,</tspan> <tspan fill="#d0b4ff">edad</tspan><tspan fill="#9399b2">)</tspan><tspan fill="#9399b2">;</tspan></text>
   <text x="624" y="84"><tspan fill="#94e2d5">$</tspan> <tspan fill="#cdd6f4">costenol saludo.pqek</tspan></text>
   <text x="624" y="108"><tspan fill="#cdd6f4">¿Cuál es tu nombre?</tspan></text>
   <text x="624" y="132"><tspan fill="#94e2d5">&gt;</tspan> <tspan fill="#f9e2af">Heymer</tspan></text>

@@ -1,0 +1,7 @@
+edad Entero;
+nombre Texto;
+
+edad = "veinte";
+nombre = edad + 1;
+total = edad * 2;
+Mensaje.Texto("Hola, " nombre);
