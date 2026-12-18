@@ -139,6 +139,7 @@ Cada etapa es un paquete de Go dentro de [`internal/`](internal), con sus propia
 | [`testdata/cases`](testdata/cases) | 33 programas de prueba con su salida esperada |
 | [`examples`](examples) | Programas de ejemplo |
 | [`docs/spec.md`](docs/spec.md) | Especificación del lenguaje |
+| [`tools/screenshots`](tools/screenshots) | Generador de las capturas de este README |
 
 El código está en inglés; lo que está en español es el lenguaje Costeñol y sus mensajes.
 
@@ -150,7 +151,10 @@ go test ./cmd/costenol -update   # regenera las salidas esperadas tras un cambio
 go vet ./...
 gofmt -l .
 go test -run '^$' -fuzz=FuzzCompile -fuzztime=60s ./internal/compiler   # busca entradas que rompan el compilador
+go run ./tools/screenshots       # regenera las capturas del README
 ```
+
+Las capturas de este README (`docs/assets/demo.svg` y `errores.svg`) salen de ejecutar programas reales. Si cambias `examples/saludo.pqek`, `tools/screenshots/errores.pqek` o los mensajes del lenguaje, `go test ./...` avisa que están desactualizadas y `go run ./tools/screenshots` las vuelve a generar.
 
 ---
 
