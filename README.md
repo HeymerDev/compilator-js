@@ -1,493 +1,172 @@
-# Costeñol
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Costeñol: un lenguaje de programación con sabor costeño" width="100%">
+</p>
 
-Costeñol es un lenguaje de programación experimental inspirado en la cultura costeña colombiana, desarrollado completamente con JavaScript.
+<p align="center">
+  <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white" alt="Go 1.22 o superior"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-2aa1a8" alt="Licencia MIT"></a>
+  <img src="https://img.shields.io/badge/archivos-.pqek-a277ff" alt="Extensión .pqek">
+</p>
 
-El proyecto incluye:
+<p align="center">
+  <b>Costeñol</b> es un lenguaje de programación experimental inspirado en la cultura costeña colombiana.<br>
+  Sus palabras están en español, sus errores también, y viene con su propio compilador e intérprete escritos en Go.
+</p>
 
-- Compilador semántico y sintáctico.
-- Runtime propio.
-- IDE web estilo VS Code.
-- CLI ejecutable desde terminal.
-- Sistema de resaltado de sintaxis.
-- Captura de datos desde terminal.
-- Validación de tipos.
-- Ejecución de operaciones matemáticas.
-- Manejo de errores en tiempo real.
-
----
-
-# Instalación del CLI
-
-Costeñol puede instalarse globalmente desde NPM.
-
-```bash
-npm install -g costenol-cli
-```
-
-Una vez instalado podrás ejecutar programas Costeñol desde cualquier ubicación de tu computadora.
+<p align="center">
+  <img src="docs/assets/demo.svg" alt="Un programa de Costeñol que pide nombre y edad, y su ejecución en la terminal" width="100%">
+</p>
 
 ---
 
-## Ejecutar archivo
+## Pruébalo en un minuto
 
-```bash
-costenol archivo.pqek
-```
-
-Ejemplo:
-
-```bash
-costenol hola.pqek
-```
-
----
-
-# Cómo ejecutar la IDE Web
-
-## 1. Clonar el repositorio
+Necesitas [Go](https://go.dev/dl/) 1.22 o superior.
 
 ```bash
 git clone https://github.com/HeymerDev/compilator-js.git
-```
-
-Entrar al proyecto:
-
-```bash
 cd compilator-js
+go run ./cmd/costenol examples/saludo.pqek
 ```
 
----
+El programa te pregunta tu nombre y tu edad, y te responde.
 
-## 2. Instalar la extensión Live Server
+## Instalación
 
-Abrir Visual Studio Code e instalar la extensión:
+| Opción | Cómo |
+|---|---|
+| Con Go | `go install github.com/HeymerDev/compilator-js/cmd/costenol@latest` |
+| Sin Go | Descarga el ejecutable para Windows, Linux o macOS desde [Releases](https://github.com/HeymerDev/compilator-js/releases) y ponlo en una carpeta de tu `PATH` |
+| Desde el código | `go build ./cmd/costenol` dentro del repositorio |
 
-**Live Server**
-
-Autor: Ritwick Dey
-
----
-
-## 3. Abrir la IDE
-
-Ubicar el archivo:
+Con `go install`, el ejecutable queda en la carpeta `bin` de Go (la que muestra `go env GOPATH`), que debe estar en tu `PATH`.
 
 ```bash
-view.html
-```
-
-Hacer clic derecho sobre el archivo y seleccionar:
-
-```text
-Open with Live Server
+costenol archivo.pqek    # compila y ejecuta un programa
+costenol --help          # muestra la ayuda
+costenol --version       # muestra la versión
 ```
 
 ---
 
-## 4. Usar Costeñol
+## El lenguaje en cinco minutos
 
-Al abrirse el navegador encontrarás:
+Los programas se guardan en archivos `.pqek`. Cada línea es una instrucción y termina en `;`.
 
-- Editor de código.
-- Resaltado de sintaxis.
-- Numeración de líneas.
-- Terminal integrada.
-- Ejecución interactiva.
-- Validación sintáctica y semántica.
+### Tipos de datos
 
-Ahora podrás escribir programas `.pqek` y ejecutarlos directamente desde la IDE.
+| Tipo | Guarda | Ejemplo |
+|---|---|---|
+| `Entero` | Números enteros | `18` |
+| `Real` | Números con decimales | `10.5` |
+| `Texto` | Cadenas de texto | `"Hola"` |
+| `Logico` | Verdadero o falso | `verdadero`, `falso` |
 
-# Características actuales
+### Las cinco instrucciones
 
-## Declaración de variables
+| Instrucción | Para qué sirve | Ejemplo |
+|---|---|---|
+| Declaración | Crear una variable con su tipo | `edad Entero;` |
+| Asignación | Darle un valor | `nombre = "Heymer";` |
+| Operación | Calcular con `+ - * /` y paréntesis | `precio = (precio + 2.5) * 2;` |
+| Captura | Leer lo que escribe el usuario | `edad = Captura.Entero();` |
+| Mensaje | Mostrar textos y variables | `Mensaje.Texto("Tienes ", edad, " años");` |
+
+Un programa completo, la calculadora de [`examples/calculadora.pqek`](examples/calculadora.pqek):
 
 ```pqek
-edad Entero;
-nombre Texto;
-precio Real;
-activo Logico;
+a Real;
+b Real;
+resultado Real;
+
+Mensaje.Texto("Escribe el primer número:");
+a = Captura.Real();
+Mensaje.Texto("Escribe el segundo número:");
+b = Captura.Real();
+
+resultado = a + b;
+Mensaje.Texto("Suma: ", resultado);
+resultado = a / b;
+Mensaje.Texto("División: ", resultado);
 ```
 
----
+### Errores que se entienden
 
-## Asignaciones
+Antes de ejecutar nada, el compilador revisa el programa completo y muestra **todos** los errores, cada uno con su línea:
 
-```pqek
-edad = 18;
-nombre = "Heymer";
-precio = 10.5;
-activo = verdadero;
-```
+<p align="center">
+  <img src="docs/assets/errores.svg" alt="Un programa con cuatro errores y los mensajes que muestra el compilador" width="80%">
+</p>
 
----
+Revisa variables no declaradas o repetidas, tipos que no coinciden, `Texto` o `Logico` dentro de operaciones, textos sin cerrar, paréntesis desbalanceados y errores de sintaxis.
 
-## Captura de datos
-
-```pqek
-edad = Captura.Entero();
-nombre = Captura.Texto();
-```
-
-El lenguaje permite escribir datos directamente desde la terminal interactiva.
+La descripción completa del lenguaje, con todos sus detalles y rarezas conocidas, está en la **[especificación](docs/spec.md)**.
 
 ---
 
-## Mostrar mensajes
+## Ejemplos
 
-```pqek
-Mensaje.Texto("Hola mundo");
-Mensaje.Texto("Tu edad es: ", edad);
-```
-
----
-
-## Operaciones matemáticas
-
-```pqek
-edad = edad + 1;
-precio = precio * 2;
-```
-
----
-
-## Validación semántica
-
-Costeñol actualmente valida:
-
-- Variables no definidas.
-- Variables duplicadas.
-- Tipos incompatibles.
-- Uso incorrecto de capturas.
-- Operaciones inválidas.
-- Strings mal cerrados.
-- Errores sintácticos básicos.
-- Uso inválido de tipos en operaciones matemáticas.
-
----
-
-# Tipos de datos soportados
-
-| Tipo   | Descripción       |
-| ------ | ----------------- |
-| Entero | Números enteros   |
-| Real   | Números decimales |
-| Texto  | Cadenas de texto  |
-| Logico | verdadero o falso |
-
----
-
-# Estructura actual del proyecto
+| Archivo | Qué hace |
+|---|---|
+| [`saludo.pqek`](examples/saludo.pqek) | Pregunta tu nombre y tu edad, y calcula la del próximo año |
+| [`calculadora.pqek`](examples/calculadora.pqek) | Suma, resta, multiplica y divide dos números |
+| [`hola.pqek`](examples/hola.pqek) | Suma dos enteros que escribes |
 
 ```bash
-📁 costenol
-│
-├── 📁 cli
-│   ├── 📁 node_modules
-│   │
-│   ├── 📁 runtime
-│   │   ├── ejecutar.js
-│   │   └── terminal.js
-│   │
-│   ├── hola.pqek
-│   ├── index.js
-│   ├── package.json
-│   └── package-lock.json
-│
-├── 📁 compiler
-│   ├── assignments.js
-│   ├── captures.js
-│   ├── compiler.js
-│   ├── declaration.js
-│   ├── messages.js
-│   └── regex.js
-│
-├── 📁 runtime
-│   ├── ejecutar.js
-│   └── terminal.js
-│
-├── editor.js
-├── resize.js
-├── script.js
-├── style.css
-├── view.html
-├── .gitignore
-└── README.md
+go run ./cmd/costenol examples/calculadora.pqek
 ```
 
----
+## Cómo funciona
 
-# IDE Web
+```mermaid
+flowchart LR
+    A["programa .pqek"] --> B["lexer<br/><i>texto → tokens</i>"]
+    B --> C["parser<br/><i>tokens → árbol</i>"]
+    C --> D["checker<br/><i>variables y tipos</i>"]
+    D -->|sin errores| E["intérprete<br/><i>ejecuta</i>"]
+    D -->|con errores| F["mensajes de error"]
+```
 
-El proyecto incluye una IDE web inspirada en VS Code con:
+Cada etapa es un paquete de Go dentro de [`internal/`](internal), con sus propias pruebas.
 
-- Numeración de líneas.
-- Terminal integrada.
-- Resaltado de sintaxis.
-- Panel redimensionable.
-- Botón ▶ Run.
-- Colores personalizados del lenguaje.
-- Ejecución interactiva.
+| Carpeta | Contenido |
+|---|---|
+| [`cmd/costenol`](cmd/costenol) | El comando `costenol` |
+| [`internal/lexer`](internal/lexer), [`parser`](internal/parser), [`ast`](internal/ast) | Análisis léxico y sintáctico |
+| [`internal/checker`](internal/checker), [`diag`](internal/diag) | Validación de variables y tipos, y mensajes de error |
+| [`internal/compiler`](internal/compiler) | Une las etapas anteriores |
+| [`internal/interpreter`](internal/interpreter) | Ejecuta el programa |
+| [`testdata/cases`](testdata/cases) | 33 programas de prueba con su salida esperada |
+| [`examples`](examples) | Programas de ejemplo |
+| [`docs/spec.md`](docs/spec.md) | Especificación del lenguaje |
+| [`tools/screenshots`](tools/screenshots) | Generador de las capturas de este README |
 
----
+El código está en inglés; lo que está en español es el lenguaje Costeñol y sus mensajes.
 
-# Colores del lenguaje
-
-## Variables
-
-Color púrpura claro.
-
-## Tipos de datos
-
-Morado oscuro.
-
-## Strings
-
-Verde.
-
-## Números
-
-Amarillo.
-
-## Booleanos
-
-Salmón quemado.
-
-## Palabras reservadas
-
-Gris y azul.
-
----
-
-# CLI
-
-Costeñol incluye un CLI ejecutable desde terminal.
-
----
-
-## Instalar desde NPM
+## Desarrollo
 
 ```bash
-npm install -g costenol-cli
+go test ./...                    # todas las pruebas
+go test ./cmd/costenol -update   # regenera las salidas esperadas tras un cambio intencional
+go vet ./...
+gofmt -l .
+go test -run '^$' -fuzz=FuzzCompile -fuzztime=60s ./internal/compiler   # busca entradas que rompan el compilador
+go run ./tools/screenshots       # regenera las capturas del README
 ```
 
----
-
-## Ejecutar archivo
-
-```bash
-costenol archivo.pqek
-```
+Las capturas de este README (`docs/assets/demo.svg` y `errores.svg`) salen de ejecutar programas reales. Si cambias `examples/saludo.pqek`, `tools/screenshots/errores.pqek` o los mensajes del lenguaje, `go test ./...` avisa que están desactualizadas y `go run ./tools/screenshots` las vuelve a generar.
 
 ---
 
-# Extensión del lenguaje
+## Hoja de ruta
 
-Los archivos del lenguaje utilizan la extensión:
+- **Lenguaje:** condicionales y comparaciones, ciclos, funciones, arreglos y operadores lógicos.
+- **Decisiones pendientes:** qué hacer con las rarezas heredadas de la primera versión ([sección 7 de la especificación](docs/spec.md#7-rarezas)).
+- **Compilador:** mostrar la columna en los mensajes de error y compilar a WebAssembly.
+- **Herramientas:** una extensión de VS Code y volver a conectar la IDE web (en la rama `main`).
 
-```bash
-.pqek
-```
+## Licencia
 
----
+[MIT](LICENSE) © Heymer Meza
 
-# Ejemplo completo
-
-```pqek
-edad Entero;
-nombre Texto;
-
-Mensaje.Texto("¿Cuál es tu nombre?");
-nombre = Captura.Texto();
-
-Mensaje.Texto("¿Cuál es tu edad?");
-edad = Captura.Entero();
-
-edad = edad + 1;
-
-Mensaje.Texto("Hola ", nombre);
-Mensaje.Texto("El próximo año tendrás ", edad);
-```
-
----
-
-# Ejecutar ejemplo
-
-```bash
-costenol hola.pqek
-```
-
----
-
-# Cómo ejecutar el proyecto
-
-## IDE Web
-
-Abrir:
-
-```bash
-view.html
-```
-
----
-
-## CLI
-
-Entrar a la carpeta:
-
-```bash
-cd cli
-```
-
-Instalar dependencias:
-
-```bash
-npm install
-```
-
-Ejecutar archivo:
-
-```bash
-node index.js hola.pqek
-```
-
-O si el paquete está instalado globalmente:
-
-```bash
-costenol hola.pqek
-```
-
----
-
-# Tecnologías utilizadas
-
-- HTML5
-- CSS3
-- JavaScript Vanilla
-- Node.js
-
----
-
-# Arquitectura del proyecto
-
-## Compiler
-
-Se encarga de:
-
-- Validación sintáctica.
-- Validación semántica.
-- Tabla de símbolos.
-- Validación de tipos.
-- Análisis de instrucciones.
-
----
-
-## Runtime
-
-Se encarga de:
-
-- Ejecutar instrucciones.
-- Capturar entradas.
-- Mostrar mensajes.
-- Resolver operaciones.
-- Manejar variables en ejecución.
-
----
-
-## IDE
-
-Se encarga de:
-
-- Edición visual.
-- Syntax highlighting.
-- Terminal visual.
-- UX del lenguaje.
-
----
-
-## CLI
-
-Permite ejecutar programas `.pqek` desde cualquier terminal.
-
----
-
-# Próximas mejoras
-
-## Lenguaje
-
-- Condicionales.
-- Ciclos.
-- Funciones.
-- Arreglos.
-- Objetos.
-- Scope de variables.
-- Operadores lógicos.
-- Comparaciones.
-- Múltiples archivos.
-
----
-
-## Compilador
-
-- Lexer completo.
-- Parser real.
-- AST (Abstract Syntax Tree).
-- Tabla de símbolos avanzada.
-- Optimización de código.
-- Manejo avanzado de errores.
-
----
-
-## Runtime
-
-- Manejo de memoria.
-- Librerías estándar.
-- Sistema de módulos.
-- Manejo de excepciones.
-
----
-
-## IDE
-
-- Autocompletado.
-- Errores inline.
-- Hover de variables.
-- Debugger.
-- Minimapa.
-- Explorador de archivos.
-- Temas personalizados.
-
----
-
-## VS Code Extension
-
-- Soporte oficial `.pqek`.
-- Syntax highlighting.
-- Botón Run.
-- Diagnósticos en tiempo real.
-- Integración con el CLI.
-- Terminal integrada.
-
----
-
-## Futuro
-
-- Compilación a JavaScript.
-- Compilación a WebAssembly.
-- Ejecución en navegador.
-- Compilador nativo.
-- Máquina virtual propia.
-
----
-
-# Autor
-
-Heymer Meza
-
-Proyecto experimental educativo enfocado en aprender:
-
-- compiladores
-- análisis léxico
-- análisis sintáctico
-- runtimes
-- diseño de lenguajes
-- tooling de desarrollo
+Proyecto educativo para aprender sobre compiladores, análisis léxico y sintáctico, intérpretes, diseño de lenguajes y herramientas de desarrollo.

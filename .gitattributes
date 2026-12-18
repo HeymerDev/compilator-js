@@ -1,0 +1,5 @@
+# Keep LF line endings in the repository and in every checkout, so gofmt
+# and the golden tests see the same bytes on Windows, Linux and macOS.
+* text=auto eol=lf
+
+*.exe binary

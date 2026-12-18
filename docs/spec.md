@@ -1,0 +1,266 @@
+# Especificación de Costeñol
+
+Este documento describe cómo se comporta Costeñol en su implementación en Go (`cmd/costenol` e `internal/`).
+
+El lenguaje nació como un CLI en JavaScript (versión 1.0.2, que sigue en la rama `main`). La versión en Go se comporta igual, salvo las rarezas marcadas como **corregida** en la [sección 7](#7-rarezas) y las diferencias de la [sección 9](#9-diferencias-con-el-cli-en-javascript).
+
+Cada comportamiento está respaldado por un caso en [`testdata/cases/`](../testdata/cases). Los casos se citan por su número: `12` es `12-error-incompatible-types.pqek`.
+
+---
+
+## 1. Uso del CLI
+
+```
+costenol <archivo.pqek>
+costenol --help       (o -h)
+costenol --version    (o -v)
+```
+
+| Situación | Salida estándar | Salida de error | Código de salida |
+|---|---|---|---|
+| Programa correcto | Lo que imprima el programa | | 0 |
+| Hay errores de compilación | Un error por línea, en orden | | 1 |
+| Sin argumento | `Debes enviar un archivo .pqek` | | 1 |
+| El archivo no se puede leer | | `No se pudo leer el archivo '<ruta>': <motivo>` | 1 |
+| Falla la escritura de la salida | Lo que alcanzó a imprimirse | `Error al escribir la salida: <motivo>` | 1 |
+| `--help` / `-h` | La ayuda | | 0 |
+| `--version` / `-v` | `costenol <versión>` (`dev` si no es un release) | | 0 |
+
+- El programa **se compila completo antes de ejecutarse**. Si hay al menos un error, no se ejecuta ninguna instrucción.
+- La compilación **no se detiene en el primer error**: se reportan todos, en orden de línea.
+- No se exige la extensión `.pqek`.
+
+## 2. Estructura de un programa
+
+- Un programa es una secuencia de **líneas**; cada línea no vacía es exactamente **una instrucción**.
+- Antes de analizar una línea se le quitan los espacios del principio y del final, incluido el `\r` de los finales de línea de Windows y el BOM que algunos editores ponen al inicio del archivo.
+- Las líneas vacías se ignoran. Las líneas se numeran desde 1, contando las vacías.
+- Una instrucción no puede ocupar varias líneas, ni puede haber dos instrucciones en la misma línea.
+- **No hay comentarios.**
+- Toda instrucción termina en `;`.
+
+## 3. Elementos léxicos
+
+Dentro de una línea, los espacios entre elementos no importan: `x  Entero ;` es igual a `x Entero;`.
+
+### Identificadores (nombres de variable)
+
+- Patrón: `[a-zA-ZñÑ][a-zA-Z0-9]*`. Distinguen mayúsculas de minúsculas.
+- No admiten `_`, ni tildes, ni `ñ` después de la primera letra: `año` se lee como dos nombres, `a` y `ño`, y la línea da error sintáctico.
+- Un nombre que empieza con `ñ` solo es válido al declararlo y como argumento de `Mensaje.Texto`. Como destino de una asignación o captura, o dentro de una operación, es error sintáctico (rareza R2).
+- No hay palabras reservadas: se puede declarar una variable llamada `verdadero` o `Mensaje` (rareza R11).
+
+### Tipos
+
+`Entero`, `Real`, `Texto`, `Logico` (sin tilde y con mayúscula inicial).
+
+### Literales
+
+| Literal | Forma | Tipo |
+|---|---|---|
+| Entero | Dígitos: `42` | Entero |
+| Real | Dígitos, punto y dígitos: `10.5`. `1.` es un entero seguido de un punto | Real |
+| Texto | `"..."`, sin secuencias de escape; puede contener comas | Texto |
+| Lógico | `verdadero` o `falso` | Logico |
+
+No hay literales negativos: `-5` es una operación (sección 4.4).
+
+### Signos
+
+`.` `,` `=` `;` `(` `)` `+` `-` `*` `/`. Cualquier otro carácter (por ejemplo `%`, `<`, `_` o una letra con tilde fuera de un texto) es error sintáctico.
+
+## 4. Instrucciones
+
+La forma de la línea decide qué instrucción es. Si no encaja en ninguna, el error es `Error sintáctico en línea N`.
+
+### 4.1 Declaración
+
+```
+<nombre> <Tipo>;
+```
+
+- La variable queda sin valor (rareza R4).
+- Declarar dos veces el mismo nombre es un error, aunque el tipo sea distinto.
+- La variable existe desde su línea en adelante: usarla antes es "no definida".
+- Una línea con error sintáctico no declara nada.
+
+Casos: `01`, `02`, `11`, `39`.
+
+### 4.2 Captura
+
+```
+<nombre> = Captura.<Tipo>();
+```
+
+- La variable debe estar declarada, y el tipo de la captura debe coincidir con el suyo.
+- `Captura` no puede aparecer de ninguna otra forma: `x = Captura.Entero(5);`, `x = Captura;` o `x = 1 + Captura.Entero();` son error sintáctico.
+
+**En ejecución:**
+
+- Imprime el indicador `> ` sin salto de línea y lee una línea de la entrada estándar. Si la entrada se acabó, lee una línea vacía.
+- Convierte lo leído según el tipo:
+
+| Tipo | Conversión | Ejemplos |
+|---|---|---|
+| Entero | Como `parseInt` de JavaScript: toma el prefijo numérico | `"12abc"` → `12`, `"0x1A"` → `26`, `"abc"` → `NaN` (rareza R7) |
+| Real | Como `parseFloat` de JavaScript | `"3.75"` → `3.75`, `"2.5xyz"` → `2.5` |
+| Texto | La línea tal cual, sin el salto de línea | |
+| Logico | `verdadero` solo si la línea es exactamente `verdadero`; cualquier otra cosa es `falso` | |
+
+- En una terminal, el Enter del usuario produce el salto de línea. Cuando la entrada viene de un archivo o una tubería no hay eco, así que el indicador queda pegado a la salida siguiente (rareza R13).
+
+Casos: `05`–`08`, `13`, `19`, `36`, `37`.
+
+### 4.3 Mensaje
+
+```
+Mensaje.Texto(<arg>, <arg>, ...);
+```
+
+- Tiene al menos un argumento. Cada argumento es un texto entre comillas o el nombre de una variable declarada; no se aceptan números ni operaciones.
+- Es error sintáctico: sin argumentos, una coma al final o dos comas seguidas.
+- Si hay varias variables no declaradas, solo se reporta la primera.
+
+**En ejecución:**
+
+- Concatena los argumentos **sin separador** e imprime una línea.
+- Los textos se imprimen sin comillas y los lógicos como `verdadero` o `falso`.
+- Una variable sin valor se imprime como `null` (rareza R4).
+- Los números se imprimen como en JavaScript: `10.0` → `10`, `0.1 + 0.2` → `0.30000000000000004`, `Infinity`, `NaN`, `1e+21` (rareza R5).
+
+Casos: `01`, `02`, `18`, `32`, `33`, `43`.
+
+### 4.4 Asignación
+
+```
+<nombre> = <expresión>;
+```
+
+Gramática de las expresiones, de menor a mayor precedencia:
+
+```
+expresión = término { ("+" | "-") término }
+término   = factor { ("*" | "/") factor }
+factor    = "-" factor | primario
+primario  = entero | real | texto | nombre | "(" expresión ")"
+```
+
+Los operadores binarios asocian a la izquierda: `a - b - c` es `(a - b) - c`.
+
+**Validación**, en este orden:
+
+1. La variable destino debe estar declarada; si no, `Variable 'x' no definida` y no se revisa nada más.
+2. Si la expresión es **un literal solo**, su tipo debe ser igual al del destino. Si no, `Tipos incompatibles`. No hay conversión automática: `precio = 10;` con `precio Real` es error (rareza R10).
+3. Si es **una variable sola**, debe estar declarada y ser del mismo tipo que el destino. `r = e;` con `r Real` y `e Entero` es error.
+4. En cualquier otro caso es una **operación matemática**. Un literal entre paréntesis, como `(5)`, también cuenta como operación.
+   - Si contiene un texto entre comillas: `No se puede usar Texto en operaciones matemáticas`, y no se sigue revisando.
+   - Por cada variable, en el orden del código:
+     - si no está declarada: `Variable 'x' no definida`;
+     - si es Texto o Logico: `Variable 'x' incompatible en operación matemática`.
+   - Si el destino no es Entero ni Real: `No se puede asignar operación matemática a '<Tipo>'`.
+   - Si el destino es Entero, la operación usa un Real (variable o literal) y no hubo otros errores: `Tipos incompatibles` (rareza R8).
+   - Una misma línea puede producir varios de estos errores.
+
+**En ejecución:**
+
+- Los literales y las copias de variable asignan el valor directamente.
+- Las operaciones se evalúan sobre el árbol de sintaxis.
+- `/` siempre es división con decimales, aunque los dos lados sean Entero (rareza R1).
+- Dividir por cero da `Infinity`, o `NaN` en el caso de `0 / 0`, sin error.
+- Una variable sin valor cuenta como 0 dentro de una operación.
+
+Casos: `02`–`04`, `10`, `12`, `14`–`17`, `30`, `34`, `35`, `38`, `40`–`42`, `44`.
+
+## 5. Catálogo de mensajes de error
+
+`N` es el número de línea.
+
+| Mensaje | Cuándo |
+|---|---|
+| `Error sintáctico en línea N` | La línea no tiene la forma de ninguna instrucción, tiene un carácter no permitido, un texto sin cerrar, paréntesis desbalanceados, o `Mensaje.Texto` o `Captura` mal escritos |
+| `Error en línea N: La variable 'x' ya fue declarada` | Declaración repetida |
+| `Error en línea N: Variable 'x' no definida` | Uso de una variable no declarada (captura, mensaje, asignación u operación) |
+| `Error en línea N: La captura no corresponde al tipo 'T'` | `Captura.X()` distinto del tipo T de la variable |
+| `Error en línea N: Tipos incompatibles` | Literal, variable u operación con Real asignados a un destino de otro tipo |
+| `Error en línea N: No se puede usar Texto en operaciones matemáticas` | Texto entre comillas dentro de una operación |
+| `Error en línea N: Variable 'x' incompatible en operación matemática` | Variable Texto o Logico dentro de una operación |
+| `Error en línea N: No se puede asignar operación matemática a 'T'` | Operación asignada a una variable Texto o Logico |
+
+Internamente cada error guarda también la columna, pero por ahora solo se imprime la línea.
+
+## 6. Modelo de ejecución
+
+- Una sola tabla global de variables: nombre → tipo y valor. No hay ámbitos.
+- Las instrucciones se ejecutan de arriba abajo, sin saltos ni ciclos.
+- Las declaraciones no hacen nada en ejecución.
+- Entero y Real se guardan como números de punto flotante de 64 bits, para conservar las rarezas R1 y R5.
+
+## 7. Rarezas
+
+Cada fila es un comportamiento heredado del CLI en JavaScript que probablemente no es intencional.
+
+- **mantenida**: la versión en Go lo conserva, por ahora. Son decisiones de diseño del lenguaje pendientes; para cambiar una, se modifica el código y el `.expected` de su caso.
+- **corregida**: la versión en Go ya se comporta distinto que el CLI en JavaScript.
+
+| # | Caso | Comportamiento heredado | Corrección posible | Estado |
+|---|---|---|---|---|
+| R1 | `30` | `x Entero; x = 5 / 2;` guarda `2.5` | División entera (`2`) cuando los dos lados son Entero | mantenida |
+| R2 | `31` | `ñame Entero;` se acepta, pero `ñame = 5;` es error sintáctico | Permitir `ñ` en cualquier posición de cualquier nombre | mantenida |
+| R3 | `32` | `Mensaje.Texto("Hola, mundo");` era error porque se partía por la coma | | **corregida** |
+| R4 | `33` | Una variable declarada y nunca asignada se imprime como `null` | Error de compilación o un valor por defecto (`0`, `""`, `falso`) | mantenida |
+| R5 | `34`, `40` | Números con formato de JavaScript: `0.30000000000000004`, `10.0` → `10`, `Infinity`, `NaN` | Un formato propio y que dividir por cero sea un error | mantenida |
+| R6 | `35` | Con variables `a` y `ab`, `r = a + ab;` hacía fallar el programa | | **corregida** |
+| R7 | `36` | `Captura.Entero()` con `abc` da `NaN`; con `12abc` da `12` | Un error claro o volver a pedir el dato | mantenida |
+| R8 | `42` | `e Entero; e = r * 3;` (con `r` Real) guardaba `4.5` en un Entero | | **corregida** |
+| R9 | `39` | `x  Entero;` y `y Entero ;` eran error por los espacios | | **corregida** |
+| R10 | `38` | `precio Real; precio = 10;` es `Tipos incompatibles` | Convertir automáticamente Entero a Real | mantenida |
+| R11 | `41` | Se puede declarar `verdadero Entero;`; luego `x = verdadero;` usa el literal, no la variable | Palabras reservadas: `verdadero`, `falso`, `Captura`, `Mensaje` y los tipos | mantenida |
+| R12 | `44` | `**`, `%` y `<` funcionaban por usar `eval` | | **corregida** |
+| R13 | `05` | Con entrada por tubería, el indicador `> ` no lleva salto de línea | Probablemente ninguna: es lo normal en un CLI | mantenida |
+
+## 8. Arquitectura
+
+```
+texto ──▶ lexer ──▶ tokens ──▶ parser ──▶ AST ──▶ checker ──────────▶ interpreter
+                                                  (tabla de símbolos,    (Captura, Mensaje,
+                                                   tipos, diagnósticos)   operaciones)
+```
+
+`compiler` une las tres primeras etapas línea por línea y junta los diagnósticos.
+
+| Paquete | Responsabilidad |
+|---|---|
+| `cmd/costenol` | Argumentos, lectura del archivo y código de salida |
+| `internal/token` | Tipos de token y posición (línea, columna) |
+| `internal/lexer` | Texto de una línea → tokens |
+| `internal/ast` | Sentencias y expresiones del árbol de sintaxis |
+| `internal/parser` | Tokens → sentencia, por descenso recursivo |
+| `internal/diag` | Diagnósticos y su texto en español |
+| `internal/checker` | Tabla de símbolos y reglas de tipos |
+| `internal/compiler` | Une lexer, parser y checker |
+| `internal/interpreter` | Ejecuta el programa. `jscompat.go` reúne lo que imita a JavaScript (rarezas R5 y R7) |
+
+## 9. Diferencias con el CLI en JavaScript
+
+Además de las rarezas corregidas (R3, R6, R8, R9 y R12), estas diferencias vienen de usar un parser en lugar de expresiones regulares. Ningún caso de prueba de la versión en JavaScript las cubría:
+
+- Los errores léxicos y sintácticos de una línea se detectan antes que los semánticos. Con `y` sin declarar, `y = "abc;` es `Error sintáctico` (antes era `Variable 'y' no definida`).
+- En `Mensaje.Texto`, un argumento que no es texto ni nombre de variable (por ejemplo `5`) es `Error sintáctico` (antes era `Variable '5' no definida`).
+- Un nombre que empieza con `ñ` dentro de una operación o como destino de una captura es `Error sintáctico`.
+- `x = Captura;` es `Error sintáctico`, igual que cualquier uso de `Captura` fuera de `x = Captura.Tipo();`.
+- Si el archivo no se puede leer, el CLI lo explica en la salida de error en lugar de fallar con un error de Node.
+- Existen `--help` y `--version`.
+
+## 10. Pruebas
+
+```bash
+go test ./...                                                    # todas las pruebas
+go test ./cmd/costenol -update                                   # regenera los .expected tras un cambio intencional
+go test -run '^$' -fuzz=FuzzCompile -fuzztime=60s ./internal/compiler   # busca entradas que rompan el compilador
+```
+
+Cada caso de `testdata/cases/` tiene:
+
+- `NN-nombre.pqek`: el programa;
+- `NN-nombre.input`: lo que se escribe por teclado, una línea por `Captura` (opcional);
+- `NN-nombre.expected`: la salida estándar esperada, seguida de `--- exit code: N`.

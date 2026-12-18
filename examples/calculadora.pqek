@@ -1,0 +1,17 @@
+a Real;
+b Real;
+resultado Real;
+
+Mensaje.Texto("Escribe el primer número:");
+a = Captura.Real();
+Mensaje.Texto("Escribe el segundo número:");
+b = Captura.Real();
+
+resultado = a + b;
+Mensaje.Texto("Suma: ", resultado);
+resultado = a - b;
+Mensaje.Texto("Resta: ", resultado);
+resultado = a * b;
+Mensaje.Texto("Producto: ", resultado);
+resultado = a / b;
+Mensaje.Texto("División: ", resultado);
