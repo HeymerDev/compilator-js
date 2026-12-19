@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HeymerDev/compilator-js/actions/workflows/ci.yml"><img src="https://github.com/HeymerDev/compilator-js/actions/workflows/ci.yml/badge.svg" alt="Estado de las pruebas"></a>
+  <a href="https://github.com/HeymerDev/costenol/actions/workflows/ci.yml"><img src="https://github.com/HeymerDev/costenol/actions/workflows/ci.yml/badge.svg" alt="Estado de las pruebas"></a>
   <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white" alt="Go 1.22 o superior"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-2aa1a8" alt="Licencia MIT"></a>
   <img src="https://img.shields.io/badge/archivos-.pqek-a277ff" alt="Extensión .pqek">
@@ -25,9 +25,9 @@
 Necesitas [Go](https://go.dev/dl/) 1.22 o superior.
 
 ```bash
-git clone https://github.com/HeymerDev/compilator-js.git
-cd compilator-js
-go run ./cmd/costenol examples/saludo.pqek
+git clone https://github.com/HeymerDev/costenol.git
+cd costenol
+go run . examples/saludo.pqek
 ```
 
 El programa te pregunta tu nombre y tu edad, y te responde.
@@ -36,9 +36,9 @@ El programa te pregunta tu nombre y tu edad, y te responde.
 
 | Opción | Cómo |
 |---|---|
-| Con Go | `go install github.com/HeymerDev/compilator-js/cmd/costenol@latest` |
-| Sin Go | Descarga el ejecutable para Windows, Linux o macOS desde [Releases](https://github.com/HeymerDev/compilator-js/releases) y ponlo en una carpeta de tu `PATH` |
-| Desde el código | `go build ./cmd/costenol` dentro del repositorio |
+| Con Go | `go install github.com/HeymerDev/costenol/v2@latest` |
+| Sin Go | Descarga el ejecutable para Windows, Linux o macOS desde [Releases](https://github.com/HeymerDev/costenol/releases) y ponlo en una carpeta de tu `PATH` |
+| Desde el código | `go build` dentro del repositorio |
 
 Con `go install`, el ejecutable queda en la carpeta `bin` de Go (la que muestra `go env GOPATH`), que debe estar en tu `PATH`.
 
@@ -114,7 +114,7 @@ La descripción completa del lenguaje, con todos sus detalles y rarezas conocida
 | [`hola.pqek`](examples/hola.pqek) | Suma dos enteros que escribes |
 
 ```bash
-go run ./cmd/costenol examples/calculadora.pqek
+go run . examples/calculadora.pqek
 ```
 
 ## Cómo funciona
@@ -132,7 +132,7 @@ Cada etapa es un paquete de Go dentro de [`internal/`](internal), con sus propia
 
 | Carpeta | Contenido |
 |---|---|
-| [`cmd/costenol`](cmd/costenol) | El comando `costenol` |
+| [`main.go`](main.go) | El comando `costenol` |
 | [`internal/lexer`](internal/lexer), [`parser`](internal/parser), [`ast`](internal/ast) | Análisis léxico y sintáctico |
 | [`internal/checker`](internal/checker), [`diag`](internal/diag) | Validación de variables y tipos, y mensajes de error |
 | [`internal/compiler`](internal/compiler) | Une las etapas anteriores |
@@ -148,7 +148,7 @@ El código está en inglés; lo que está en español es el lenguaje Costeñol y
 
 ```bash
 go test ./...                    # todas las pruebas
-go test ./cmd/costenol -update   # regenera las salidas esperadas tras un cambio intencional
+go test . -update                # regenera las salidas esperadas tras un cambio intencional
 go vet ./...
 gofmt -l .
 go test -run '^$' -fuzz=FuzzCompile -fuzztime=60s ./internal/compiler   # busca entradas que rompan el compilador
