@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/HeymerDev/compilator-js/internal/compiler"
+	"github.com/HeymerDev/costenol/v2/internal/compiler"
 )
 
 // run compiles src, runs it with the given input and returns the output.

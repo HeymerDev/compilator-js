@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/HeymerDev/compilator-js/internal/token"
+	"github.com/HeymerDev/costenol/v2/internal/token"
 )
 
 // compact renders tokens as "kind(lit)@column" so expectations stay short.

@@ -3,9 +3,9 @@
 package checker
 
 import (
-	"github.com/HeymerDev/compilator-js/internal/ast"
-	"github.com/HeymerDev/compilator-js/internal/diag"
-	"github.com/HeymerDev/compilator-js/internal/token"
+	"github.com/HeymerDev/costenol/v2/internal/ast"
+	"github.com/HeymerDev/costenol/v2/internal/diag"
+	"github.com/HeymerDev/costenol/v2/internal/token"
 )
 
 // SymbolTable holds the type of every declared variable. There is a single

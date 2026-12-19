@@ -4,9 +4,9 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/HeymerDev/compilator-js/internal/lexer"
-	"github.com/HeymerDev/compilator-js/internal/parser"
-	"github.com/HeymerDev/compilator-js/internal/token"
+	"github.com/HeymerDev/costenol/v2/internal/lexer"
+	"github.com/HeymerDev/costenol/v2/internal/parser"
+	"github.com/HeymerDev/costenol/v2/internal/token"
 )
 
 // checkProgram parses and checks each line in order (line numbers start at

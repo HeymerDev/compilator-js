@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/HeymerDev/compilator-js/internal/compiler"
-	"github.com/HeymerDev/compilator-js/internal/interpreter"
+	"github.com/HeymerDev/costenol/v2/internal/compiler"
+	"github.com/HeymerDev/costenol/v2/internal/interpreter"
 )
 
 // FuzzCompile feeds random programs to the compiler and, when they compile,

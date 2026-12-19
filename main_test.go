@@ -12,11 +12,11 @@ import (
 
 var update = flag.Bool("update", false, "rewrite the .expected files with the current output")
 
-const casesDir = "../../testdata/cases"
+const casesDir = "testdata/cases"
 
 // TestGolden runs every testdata/cases/NAME.pqek program with NAME.input as
 // standard input (if present) and compares standard output and exit code
-// with NAME.expected. Run `go test ./cmd/costenol -update` to regenerate the
+// with NAME.expected. Run `go test . -update` to regenerate the
 // expected files after an intended change.
 func TestGolden(t *testing.T) {
 	programs, err := filepath.Glob(filepath.Join(casesDir, "*.pqek"))
@@ -60,7 +60,7 @@ func TestGolden(t *testing.T) {
 // TestExamplesCompile keeps the programs in examples/ free of compile
 // errors. Their output depends on what the user types, so it is not checked.
 func TestExamplesCompile(t *testing.T) {
-	examples, err := filepath.Glob(filepath.Join("..", "..", "examples", "*.pqek"))
+	examples, err := filepath.Glob(filepath.Join("examples", "*.pqek"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -99,6 +99,30 @@ func TestRunArguments(t *testing.T) {
 				t.Errorf("run(%q) = %d, %q; want %d, %q", tt.args, code, stdout.String(), tt.wantCode, tt.wantOut)
 			}
 		})
+	}
+}
+
+func TestModuleVersion(t *testing.T) {
+	tests := map[string]string{
+		"v2.0.1":   "v2.0.1",
+		"(devel)":  "dev",
+		"":         "dev",
+		"v2.1.0-0": "v2.1.0-0",
+	}
+	for in, want := range tests {
+		if got := moduleVersion(in); got != want {
+			t.Errorf("moduleVersion(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
+
+func TestVersionSetAtBuildTimeWins(t *testing.T) {
+	old := version
+	t.Cleanup(func() { version = old })
+	version = "v2.0.1"
+
+	if got := currentVersion(); got != "v2.0.1" {
+		t.Errorf("currentVersion() = %q, want %q", got, "v2.0.1")
 	}
 }
 

@@ -7,12 +7,12 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/HeymerDev/compilator-js/internal/ast"
-	"github.com/HeymerDev/compilator-js/internal/checker"
-	"github.com/HeymerDev/compilator-js/internal/diag"
-	"github.com/HeymerDev/compilator-js/internal/lexer"
-	"github.com/HeymerDev/compilator-js/internal/parser"
-	"github.com/HeymerDev/compilator-js/internal/token"
+	"github.com/HeymerDev/costenol/v2/internal/ast"
+	"github.com/HeymerDev/costenol/v2/internal/checker"
+	"github.com/HeymerDev/costenol/v2/internal/diag"
+	"github.com/HeymerDev/costenol/v2/internal/lexer"
+	"github.com/HeymerDev/costenol/v2/internal/parser"
+	"github.com/HeymerDev/costenol/v2/internal/token"
 )
 
 // Program is a compiled program ready to run.

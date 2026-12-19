@@ -8,7 +8,7 @@ package diag
 import (
 	"fmt"
 
-	"github.com/HeymerDev/compilator-js/internal/token"
+	"github.com/HeymerDev/costenol/v2/internal/token"
 )
 
 // Kind classifies a diagnostic.

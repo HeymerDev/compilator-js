@@ -3,7 +3,7 @@
 // A program is a list of statements, exactly one per source line.
 package ast
 
-import "github.com/HeymerDev/compilator-js/internal/token"
+import "github.com/HeymerDev/costenol/v2/internal/token"
 
 // Type is one of the four data types of the language. Its value is the
 // Spanish keyword used in source code.
