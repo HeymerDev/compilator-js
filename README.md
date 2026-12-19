@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/HeymerDev/compilator-js/actions/workflows/ci.yml"><img src="https://github.com/HeymerDev/compilator-js/actions/workflows/ci.yml/badge.svg" alt="Estado de las pruebas"></a>
   <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white" alt="Go 1.22 o superior"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-2aa1a8" alt="Licencia MIT"></a>
   <img src="https://img.shields.io/badge/archivos-.pqek-a277ff" alt="Extensión .pqek">
