@@ -42,7 +42,7 @@ jobs:
             mkdir -p "build/$name"
             CGO_ENABLED=0 GOOS="$goos" GOARCH="$goarch" go build -trimpath \
               -ldflags "-s -w -X main.version=${VERSION}" \
-              -o "build/$name/$bin" ./cmd/costenol
+              -o "build/$name/$bin" .
             cp README.md LICENSE "build/$name/"
 
             if [ "$goos" = "windows" ]; then

@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/HeymerDev/compilator-js/internal/ast"
-	"github.com/HeymerDev/compilator-js/internal/lexer"
-	"github.com/HeymerDev/compilator-js/internal/token"
+	"github.com/HeymerDev/costenol/v2/internal/ast"
+	"github.com/HeymerDev/costenol/v2/internal/lexer"
+	"github.com/HeymerDev/costenol/v2/internal/token"
 )
 
 // sexpr renders a statement as an S-expression so tests can compare whole

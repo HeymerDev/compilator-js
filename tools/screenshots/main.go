@@ -19,10 +19,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/HeymerDev/compilator-js/internal/compiler"
-	"github.com/HeymerDev/compilator-js/internal/interpreter"
-	"github.com/HeymerDev/compilator-js/internal/lexer"
-	"github.com/HeymerDev/compilator-js/internal/token"
+	"github.com/HeymerDev/costenol/v2/internal/compiler"
+	"github.com/HeymerDev/costenol/v2/internal/interpreter"
+	"github.com/HeymerDev/costenol/v2/internal/lexer"
+	"github.com/HeymerDev/costenol/v2/internal/token"
 )
 
 func main() {

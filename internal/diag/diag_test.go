@@ -3,7 +3,7 @@ package diag
 import (
 	"testing"
 
-	"github.com/HeymerDev/compilator-js/internal/token"
+	"github.com/HeymerDev/costenol/v2/internal/token"
 )
 
 func TestString(t *testing.T) {

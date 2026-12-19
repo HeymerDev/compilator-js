@@ -10,15 +10,39 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"runtime/debug"
 
-	"github.com/HeymerDev/compilator-js/internal/compiler"
-	"github.com/HeymerDev/compilator-js/internal/interpreter"
+	"github.com/HeymerDev/costenol/v2/internal/compiler"
+	"github.com/HeymerDev/costenol/v2/internal/interpreter"
 )
 
 // version is set at build time by the release workflow:
 //
-//	go build -ldflags "-X main.version=v1.2.3" ./cmd/costenol
+//	go build -ldflags "-X main.version=v2.0.1" .
+//
+// When it is not set, currentVersion reads the module version that
+// `go install github.com/HeymerDev/costenol/v2@v2.0.1` records in the binary.
 var version = "dev"
+
+// currentVersion returns the version printed by --version.
+func currentVersion() string {
+	if version != "dev" {
+		return version
+	}
+	if info, ok := debug.ReadBuildInfo(); ok {
+		return moduleVersion(info.Main.Version)
+	}
+	return version
+}
+
+// moduleVersion turns the version Go records for the main module into the
+// one shown to users. Local builds record "(devel)" or nothing.
+func moduleVersion(v string) string {
+	if v == "" || v == "(devel)" {
+		return "dev"
+	}
+	return v
+}
 
 // The messages below are printed to the user, so they are in Spanish.
 const (
@@ -50,7 +74,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		fmt.Fprint(stdout, usage)
 		return 0
 	case "-v", "--version":
-		fmt.Fprintf(stdout, "costenol %s\n", version)
+		fmt.Fprintf(stdout, "costenol %s\n", currentVersion())
 		return 0
 	}
 

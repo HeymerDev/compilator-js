@@ -7,9 +7,9 @@ import (
 	"math"
 	"strings"
 
-	"github.com/HeymerDev/compilator-js/internal/ast"
-	"github.com/HeymerDev/compilator-js/internal/compiler"
-	"github.com/HeymerDev/compilator-js/internal/token"
+	"github.com/HeymerDev/costenol/v2/internal/ast"
+	"github.com/HeymerDev/costenol/v2/internal/compiler"
+	"github.com/HeymerDev/costenol/v2/internal/token"
 )
 
 // Value is a runtime value: nil (declared but never assigned), float64

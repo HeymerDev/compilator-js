@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/HeymerDev/compilator-js/internal/ast"
-	"github.com/HeymerDev/compilator-js/internal/diag"
-	"github.com/HeymerDev/compilator-js/internal/token"
+	"github.com/HeymerDev/costenol/v2/internal/ast"
+	"github.com/HeymerDev/costenol/v2/internal/diag"
+	"github.com/HeymerDev/costenol/v2/internal/token"
 )
 
 func messages(diags []diag.Diagnostic) []string {

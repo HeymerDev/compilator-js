@@ -21,8 +21,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/HeymerDev/compilator-js/internal/ast"
-	"github.com/HeymerDev/compilator-js/internal/token"
+	"github.com/HeymerDev/costenol/v2/internal/ast"
+	"github.com/HeymerDev/costenol/v2/internal/token"
 )
 
 // Error is a syntax error at a position in the line.

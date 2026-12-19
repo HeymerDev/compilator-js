@@ -1,6 +1,6 @@
 # Especificación de Costeñol
 
-Este documento describe cómo se comporta Costeñol en su implementación en Go (`cmd/costenol` e `internal/`).
+Este documento describe cómo se comporta Costeñol en su implementación en Go (`main.go` e `internal/`).
 
 El lenguaje nació como un CLI en JavaScript (versión 1.0.2, que sigue en la rama `main`). La versión en Go se comporta igual, salvo las rarezas marcadas como **corregida** en la [sección 7](#7-rarezas) y las diferencias de la [sección 9](#9-diferencias-con-el-cli-en-javascript).
 
@@ -230,7 +230,7 @@ texto ──▶ lexer ──▶ tokens ──▶ parser ──▶ AST ──▶ 
 
 | Paquete | Responsabilidad |
 |---|---|
-| `cmd/costenol` | Argumentos, lectura del archivo y código de salida |
+| `main.go` (raíz) | Argumentos, lectura del archivo y código de salida |
 | `internal/token` | Tipos de token y posición (línea, columna) |
 | `internal/lexer` | Texto de una línea → tokens |
 | `internal/ast` | Sentencias y expresiones del árbol de sintaxis |
@@ -255,7 +255,7 @@ Además de las rarezas corregidas (R3, R6, R8, R9 y R12), estas diferencias vien
 
 ```bash
 go test ./...                                                    # todas las pruebas
-go test ./cmd/costenol -update                                   # regenera los .expected tras un cambio intencional
+go test . -update                                                # regenera los .expected tras un cambio intencional
 go test -run '^$' -fuzz=FuzzCompile -fuzztime=60s ./internal/compiler   # busca entradas que rompan el compilador
 ```
 
